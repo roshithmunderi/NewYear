@@ -1,0 +1,109 @@
+@font-face { font-family: "Great Vibes"; src: url("../fonts/great-vibes.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Dancing Script"; src: url("../fonts/dancing-script.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  --night: #0c0f2c;
+  --cream: #fff1de;
+  --gold: #ffd08a;
+  --rose: #ff6f86;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { background: var(--night); -webkit-text-size-adjust: 100%; }
+body {
+  color: var(--cream);
+  font: 500 1.25rem/1.5 "Dancing Script", cursive;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Fixed sky: midnight by default, .dawn fades in with scrolling */
+.sky {
+  position: fixed; top: 0; left: 0; width: 100%;
+  height: 100vh; height: 100lvh;
+  z-index: -1; overflow: hidden; pointer-events: none; contain: strict;
+  background: linear-gradient(#080a20, #14143d 55%, #37205a);
+}
+.dawn {
+  position: absolute; inset: 0; opacity: 0; will-change: opacity;
+  background: linear-gradient(#241542 0%, #572457 40%, #a83f62 68%, #f08a62 86%, #ffd08a 100%);
+}
+#stars { will-change: opacity; }
+#stars, #fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hills { position: absolute; bottom: 0; left: 0; width: 100%; height: clamp(70px, 16vh, 170px); }
+
+/* Opening wish */
+.hero {
+  position: relative;
+  min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center;
+  padding: 1.5rem 1rem 6rem;
+  text-align: center;
+}
+h1 { font: 400 1rem/1 "Great Vibes", cursive; }
+h1 span { display: block; }
+/* padding keeps the script's long swashes inside the reveal clip */
+.wish { white-space: nowrap; font-size: min(11vw, 17vh, 7rem); padding: .2em .25em; }
+.name {
+  font-size: min(27vw, 38vh, 17rem);
+  padding: .12em .25em .2em; margin-top: -.12em;
+  color: var(--gold);
+}
+.scroll-hint {
+  position: absolute; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  padding: .5rem 1rem; color: inherit; text-decoration: none; white-space: nowrap;
+}
+.scroll-hint svg {
+  display: block; width: 1.5rem; margin: 0 auto;
+  fill: none; stroke: currentColor; stroke-width: 1.800; stroke-linecap: round; stroke-linejoin: round;
+  animation: nudge 1.800s ease-in-out infinite;
+}
+@keyframes nudge { 50% { transform: translateY(6px); } }
+
+/* The letter */
+.letter {
+  max-width: 47rem; margin: 0 auto;
+  padding: 18vh max(1.5rem, env(safe-area-inset-right)) 12vh max(1.5rem, env(safe-area-inset-left));
+}
+.dear { font: 400 clamp(3rem, 11vw, 5rem)/1.2 "Great Vibes", cursive; color: var(--gold); margin-bottom: 1.5rem; }
+.body { font-size: clamp(1.600rem, 5.500vw, 2.400rem); line-height: 1.6; }
+
+/* Reveals: the .js class keeps everything readable if scripts are off */
+@keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes appear { from { opacity: 0; } }
+.wish { animation: write 1.6s .2s ease-in-out both; }
+.name { animation: write 1.5s 1.6s ease-in-out both; }
+.scroll-hint { animation: appear .8s 3s both; }
+.js .word { opacity: .08; transition: opacity .6s ease-out; }
+.js .word.on { opacity: 1; }
+.js .dear, .js .rohit { clip-path: inset(0 100% 0 0); }
+.js .dear.on, .js .rohit.on { clip-path: inset(0); transition: clip-path 1.4s ease-in-out; }
+
+.sign { margin-top: 3rem; text-align: right; }
+.sign span { display: block; }
+.love { font-size: clamp(1.600rem, 5.500vw, 2.400rem); }
+.rohit { font: 400 clamp(4rem, 15vw, 6.500rem)/1.2 "Great Vibes", cursive; color: var(--gold); padding: 0 .15em; }
+
+/* Ending */
+.finale {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1rem; padding: 2rem 1.5rem 20vh; text-align: center;
+  font-size: clamp(1.500rem, 5vw, 2rem);
+}
+.heart {
+  width: clamp(150px, min(46vw, 42vh), 270px); padding: clamp(24px, min(7vw, 6vh), 40px);
+  background: radial-gradient(closest-side, rgba(255, 111, 134, .75) 45%, rgba(255, 111, 134, 0)); border: 0;
+  cursor: pointer; touch-action: manipulation; will-change: transform;
+  animation: beat 1.500s ease-in-out infinite;
+}
+.heart svg { display: block; width: 100%; fill: var(--rose); }
+@keyframes beat { 0%, 45%, 100% { transform: scale(1); } 15%, 35% { transform: scale(1.100); } 25% { transform: scale(1.020); } }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .heart, .wish, .name, .scroll-hint, .scroll-hint svg { animation: none; }
+  .js .word { opacity: 1; transition: none; }
+  .js .dear, .js .rohit { clip-path: none; transition: none; }
+}

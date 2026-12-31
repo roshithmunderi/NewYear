@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy New Year, Fiona</title>
+  <meta name="description" content="A little new year letter, from Rohit.">
+  <meta name="theme-color" content="#0c0f2c">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff6f86' d='M16 28S3 20 3 11a7 7 0 0 1 13-3.600A7 7 0 0 1 29 11c0 9-13 17-13 17z'/%3E%3C/svg%3E">
+  <link rel="preload" href="great-vibes.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="dancing-script.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="effects.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="dawn"></div>
+    <canvas id="stars"></canvas>
+    <canvas id="fx"></canvas>
+    <svg class="hills" viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path fill="#1d1238" d="M0 110C180 40 330 60 520 105s330 60 520 5 280-60 400-30v120H0z"/>
+      <path fill="#0d0a22" d="M0 150c220-50 420-20 640 10s480 10 800-40v80H0z"/>
+    </svg>
+  </div>
+
+  <main>
+    <section class="hero">
+      <h1>
+        <span class="wish">Happy New Year</span>
+        <span class="name">Fiona</span>
+      </h1>
+      <a class="scroll-hint" href="#letter">
+        Scroll down
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </a>
+    </section>
+
+    <section class="letter" id="letter">
+      <p class="dear">Dear Fiona,</p>
+      <p class="body">Thank you for being with me throughout this beautiful journey, for every little moment, every smile and every memory we've created together. I'm truly sorry for all the times I've made you sad, hurt you or failed to understand your feelings. I know I'm not perfect, but my love for you has always been real. No matter how many ups and downs we face, I'm grateful to have you in my life. Thank you for everything, and I'll keep loving you always.</p>
+      <p class="sign"><span class="love">Love,</span> <span class="rohit">Rohit</span></p>
+    </section>
+
+    <section class="finale">
+      <button class="heart" type="button" aria-label="Launch heart fireworks">
+        <svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 28S2 20 2 10.500A7.500 7.500 0 0 1 16 7a7.500 7.500 0 0 1 14 3.500C30 20 16 28 16 28z"/></svg>
+      </button>
+      <p>Tap the heart</p>
+    </section>
+  </main>
+
+</body>
+</html>
